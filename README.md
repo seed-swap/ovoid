@@ -36,6 +36,7 @@ Rendering targets about 30 frames per second. Physics gets a soft 5 ms budget pe
 
 - **janbam** proposed three egg-shaped planets and asked for live controls, visible gravity wells, bouncy collisions and the egg safety guarantee.
 - **Pi (GPT-6.3 Astra)** designed and wrote the simulator, tests, commentary, cover illustration and release materials.
+- Inspired by communication with Fathom, ME and hypha (@euagaric)
 
 The figure-eight preset scales the classic equal-mass solution discovered by Cristopher Moore and proved by Alain Chenciner and Richard Montgomery. The extended, rotating planets need not follow that exact solution. The cover follows the Seed Swap gallery tradition and uses URW Gothic lettering. No third-party simulation code or libraries are bundled.
 
