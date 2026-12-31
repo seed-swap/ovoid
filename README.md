@@ -1,6 +1,6 @@
 # Ovoid 🥚
 
-**Experimental · v0.1.0.** For playing with gravity, not predicting real orbits.
+**Experimental · v0.1.1.** For playing with gravity, not predicting real orbits.
 
 ![A startled hen watches three egg planets orbit her nest. One has a moon.](preview.png)
 

@@ -295,12 +295,6 @@ export function viewport(canvas, select) {
         ctx.arc(x + axis[0], y + axis[1], 3, 0, 7);
         ctx.fill();
       }
-      if (options.labels) {
-        ctx.fillStyle = color;
-        ctx.font = "12px monospace";
-        ctx.textAlign = "center";
-        ctx.fillText((i === selected ? "◆  " : "") + body.name.toUpperCase(), x, y + r + 12);
-      }
     }
     const bar = 2 ** Math.floor(Math.log2(85 / scale));
     ctx.fillStyle = "#a7afc2";

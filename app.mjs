@@ -23,7 +23,6 @@ const options = {
   grid: false,
   trails: true,
   axes: false,
-  labels: true,
   follow: false,
   span: 13,
 };
@@ -243,7 +242,7 @@ function panel() {
       ),
     );
   }
-  for (const key of ["grid", "trails", "axes", "labels", "follow"]) {
+  for (const key of ["grid", "trails", "axes", "follow"]) {
     const label = document.createElement("label"),
       input = document.createElement("input");
     input.type = "checkbox";

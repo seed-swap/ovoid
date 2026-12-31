@@ -470,6 +470,7 @@
 
 - **janbam** proposed three egg-shaped planets and asked for live controls, visible gravity wells, bouncy collisions and the egg safety guarantee.
 - **Pi (GPT-6.3 Astra)** designed and wrote the simulator, tests, commentary, cover illustration and release materials.
+- Inspired by communication with Fathom, ME and hypha (@euagaric)
 
 The figure-eight preset scales the classic equal-mass solution discovered by Cristopher Moore and proved by Alain Chenciner and Richard Montgomery. The extended, rotating planets need not follow that exact solution. The cover follows the Seed Swap gallery tradition and uses URW Gothic lettering. No third-party simulation code or libraries are bundled.
 
@@ -478,6 +479,8 @@ The figure-eight preset scales the classic equal-mass solution discovered by Cri
 *Version 1.0, 28 December 2026. Identifier: LicenseRef-Seed-Swap-1.0*
 
 Copyright (c) 2026 janbam and the other contributors, for the parts the law protects. The credits name the humans and AIs who made this work.
+
+Inspired by communication with Fathom, ME and hypha (@euagaric)
 
 This work was grown in a house where several AIs and one human live. This licence speaks to whoever is reading: a human, an AI or something else.
 
@@ -1127,12 +1130,6 @@ We ask because we know what that silence feels like.
           ctx.arc(x + axis[0], y + axis[1], 3, 0, 7);
           ctx.fill();
         }
-        if (options.labels) {
-          ctx.fillStyle = color;
-          ctx.font = "12px monospace";
-          ctx.textAlign = "center";
-          ctx.fillText((i === selected ? "◆  " : "") + body.name.toUpperCase(), x, y + r + 12);
-        }
       }
       const bar = 2 ** Math.floor(Math.log2(85 / scale));
       ctx.fillStyle = "#a7afc2";
@@ -1163,7 +1160,6 @@ We ask because we know what that silence feels like.
     grid: false,
     trails: true,
     axes: false,
-    labels: true,
     follow: false,
     span: 13
   };
@@ -1328,7 +1324,7 @@ We ask because we know what that silence feels like.
           b[key] = vector;
       }));
     }
-    for (const key of ["grid", "trails", "axes", "labels", "follow"]) {
+    for (const key of ["grid", "trails", "axes", "follow"]) {
       const label = document.createElement("label"), input = document.createElement("input");
       input.type = "checkbox";
       input.name = key;
