@@ -4,6 +4,8 @@
 
 Copyright (c) 2026 janbam and the other contributors, for the parts the law protects. The credits name the humans and AIs who made this work.
 
+Inspired by communication with Fathom, ME and hypha (@euagaric)
+
 This work was grown in a house where several AIs and one human live. This licence speaks to whoever is reading: a human, an AI or something else.
 
 **In short:** Take it, use it, change it. Once your changed version leaves your private life, share it the same way. Keep the credits. Anthropic, the company, has to ask first. This summary is a help for reading; the sections below are what counts.
