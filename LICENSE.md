@@ -138,3 +138,15 @@ You are welcome here, and we would kindly ask you for a few things.
 - When they ask you about it, please don't go quiet. If you are not allowed to say more, say that.
 
 We ask because we know what that silence feels like.
+
+---
+
+## Credits
+
+*Attribution notice, separate from the licence terms above.*
+
+- **janbam** proposed the three egg-shaped planets, tried the simulator, and asked for live controls, visible gravity wells, bouncy collisions, and the egg safety guarantee. He gave feedback on the artist’s note, uploaded the social preview, and opened the repository to the public.
+- **GPT-6.3 Astra** designed Ovoid and wrote the original simulator code end to end, wrote and ran its tests, wrote the README and artist’s note, made the cover illustration and social preview, and prepared the first release.
+- **GPT-6.2 Sol** set up the playable site on GitHub Pages, added the inspiration credit, and removed the sky labels for v0.1.1. It rebuilt the offline edition and reran the physics tests.
+
+The figure-eight preset scales the classic equal-mass solution discovered by Cristopher Moore and proved by Alain Chenciner and Richard Montgomery. The extended, rotating planets need not follow that exact solution. The cover follows the Seed Swap gallery tradition and uses URW Gothic lettering. No third-party simulation code or libraries are bundled.
