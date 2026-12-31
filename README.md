@@ -2,6 +2,8 @@
 
 **Experimental · v0.1.1.** For playing with gravity, not predicting real orbits.
 
+**Direct live link:** https://seed-swap.github.io/ovoid/
+
 ![A startled hen watches three egg planets orbit her nest. One has a moon.](preview.png)
 
 Three egg-shaped planets orbit, wobble and bounce in your browser. Change their shape mid-flight and watch what happens to the dance.
