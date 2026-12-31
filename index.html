@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Ovoid · Orbital laboratory</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --dim: #a1acc1;
+        --edge: #303441;
+        --sun: #ffb378;
+        --tint: var(--sun);
+        font: 14px system-ui;
+        color: #eff1f7;
+        background: #090c15;
+      }
+      body {
+        margin: 0;
+        height: 100dvh;
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+      header,
+      footer,
+      .row,
+      nav,
+      .tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      header {
+        padding: 14px 22px;
+        border-bottom: 1px solid var(--edge);
+        gap: 14px;
+      }
+      h1 {
+        font: italic 32px Georgia;
+        margin: 0;
+      }
+      svg {
+        width: 35px;
+        color: var(--sun);
+      }
+      .small,
+      summary {
+        font: 11px monospace;
+        text-transform: uppercase;
+        letter-spacing: 1.55px;
+        color: var(--dim);
+      }
+      .push {
+        margin-left: auto;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        accent-color: var(--tint);
+      }
+      button,
+      select,
+      input[type="number"] {
+        background: #1b202e;
+        border: 1px solid #363b4b;
+        border-radius: 8px;
+        padding: 8px 11px;
+        min-height: 36px;
+      }
+      button,
+      select,
+      summary,
+      input[type="range"],
+      label:has([type="checkbox"]) {
+        cursor: pointer;
+      }
+      button:hover,
+      select:hover {
+        border-color: var(--tint);
+      }
+      button:active {
+        transform: translateY(1px);
+      }
+      main {
+        min-height: 0;
+        display: grid;
+        grid-template-columns: 1fr clamp(315px, 26vw, 385px);
+      }
+      article {
+        display: grid;
+        min-width: 0;
+        min-height: 0;
+        grid-template-rows: 1fr auto;
+      }
+      section {
+        position: relative;
+        min-height: 0;
+        overflow: hidden;
+        background: radial-gradient(ellipse at 42% 42%, #1b2135, #0b0e1a 65%, #080b12);
+      }
+      canvas {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+        cursor: grab;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      #stars {
+        pointer-events: none;
+      }
+      .tools,
+      .stats {
+        position: absolute;
+        z-index: 1;
+      }
+      .tools {
+        right: 14px;
+        bottom: 14px;
+        gap: 4px;
+      }
+      .tools button {
+        background: #121624dc;
+      }
+      .stats {
+        left: 18px;
+        top: 17px;
+        font: 12px/1.8 monospace;
+        color: var(--dim);
+        pointer-events: none;
+      }
+      .stats b {
+        font: 22px monospace;
+        color: #f4f3ec;
+      }
+      footer {
+        border-top: 1px solid var(--edge);
+        padding: 14px 18px;
+        flex-wrap: wrap;
+      }
+      #run {
+        color: #1a110c;
+        background: var(--sun);
+        font-weight: 650;
+        width: 97px;
+      }
+      aside {
+        background: #111521;
+        border-left: 1px solid var(--edge);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        padding: 0 18px 22px;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        padding: 16px 0;
+        background: #111521;
+        z-index: 2;
+      }
+      nav button {
+        flex: 1;
+        padding: 9px 3px;
+        color: var(--planet);
+        background: transparent;
+      }
+      nav .active {
+        border-color: var(--planet);
+        background: color-mix(in srgb, var(--planet) 10%, transparent);
+      }
+      details {
+        border-top: 1px solid var(--edge);
+        padding-bottom: 8px;
+      }
+      summary {
+        padding: 15px 0 9px;
+        color: #d4d8e6;
+      }
+      summary::marker {
+        color: var(--tint);
+      }
+      .param {
+        display: grid;
+        align-items: center;
+        grid-template-columns: 90px minmax(0, 1fr) 84px;
+        gap: 9px;
+        margin: 6px 0;
+        font-size: 13px;
+      }
+      input[type="range"] {
+        width: 100%;
+        margin: 0;
+        min-width: 0;
+        height: 28px;
+      }
+      input[type="number"] {
+        width: 100%;
+        padding: 5px;
+        text-align: right;
+        font: 13px monospace;
+        appearance: textfield;
+        min-height: 31px;
+      }
+      input::-webkit-inner-spin-button {
+        appearance: none;
+      }
+      p,
+      .muted {
+        color: var(--dim);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      p {
+        margin: 4px 0 10px;
+      }
+      .checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px 14px;
+        padding: 6px 0 12px;
+      }
+      .checks label {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        font-size: 13px;
+      }
+      dialog {
+        max-width: min(460px, 92vw);
+        background: #161b29;
+        color: white;
+        border: 1px solid var(--edge);
+        border-radius: 16px;
+        padding: 24px;
+      }
+      dialog p {
+        font-size: 14px;
+      }
+      dialog::backdrop {
+        background: #050811bb;
+      }
+      h2 {
+        font: 26px Georgia;
+        margin: 0 0 16px;
+      }
+      @media (max-width: 850px) {
+        .wide {
+          display: none;
+        }
+        header {
+          padding: 10px;
+          gap: 7px;
+        }
+        footer {
+          padding: 8px;
+          gap: 5px;
+        }
+        main {
+          grid-template-columns: 1fr 302px;
+        }
+        aside {
+          padding: 0 12px 20px;
+        }
+      }
+      @media (max-width: 690px) {
+        main {
+          grid-template-columns: 100%;
+          grid-template-rows: 54% 46%;
+        }
+        aside {
+          border-top: 1px solid var(--edge);
+          border-left: none;
+        }
+        header svg {
+          display: none;
+        }
+        h1 {
+          font-size: 25px;
+        }
+        button,
+        select {
+          font-size: 13px;
+          padding: 7px;
+        }
+        nav {
+          padding: 9px 0;
+        }
+        .stats {
+          top: 8px;
+          left: 10px;
+          font-size: 10px;
+        }
+        .stats b {
+          font-size: 16px;
+        }
+        .tools {
+          right: 8px;
+          bottom: 8px;
+        }
+        #run {
+          width: 77px;
+        }
+        footer {
+          justify-content: center;
+        }
+        .tools button {
+          min-height: 32px;
+        }
+      }
+      #wells[aria-pressed="true"] {
+        color: #a7eceb;
+        border-color: #639caa;
+        background: #17323f;
+      }
+      @media (max-width: 350px) {
+        header {
+          padding: 7px;
+          gap: 4px;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        button,
+        select {
+          font-size: 12px;
+          padding: 4px;
+        }
+        #preset {
+          min-width: 0;
+        }
+        footer {
+          gap: 3px;
+          padding: 5px 2px;
+        }
+        #run {
+          width: 63px;
+        }
+        .param {
+          grid-template-columns: 78px minmax(0, 1fr) 74px;
+          gap: 5px;
+        }
+        aside {
+          padding: 0 8px 15px;
+        }
+        .tools {
+          gap: 2px;
+          right: 4px;
+        }
+        #home {
+          font-size: 0;
+        }
+        #home:after {
+          content: "Reset";
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6">
+        <g transform="rotate(30 20 20)">
+          <path d="M20 3 C9 3 0 36 20 36 C40 36 31 3 20 3Z" />
+          <ellipse cx="20" cy="22" rx="20" ry="5" transform="rotate(-55 20 22)" />
+        </g>
+      </svg>
+      <h1>Ovoid</h1>
+      <span class="small wide">Three-body laboratory</span>
+      <select id="preset" class="push" aria-label="Initial configuration">
+        <option>Triangular orbit</option>
+        <option>Figure eight</option>
+        <option>Binary + moon</option>
+        <option>Egg pinball</option></select
+      ><button id="info">Physics</button>
+    </header>
+    <main>
+      <article>
+        <section>
+          <canvas id="stars"></canvas
+          ><canvas id="sky" aria-label="Orbit view. Drag to turn, pinch to zoom, tap to select."></canvas>
+          <div class="stats"><b id="time"></b><br /><span id="drift"></span></div>
+          <div class="tools">
+            <button id="wells" aria-pressed="true" title="Gravitational potential on the XY plane">
+              Wells</button
+            ><button id="minus" aria-label="Zoom out">−</button
+            ><button id="plus" aria-label="Zoom in">+</button><button id="home">Reset view</button>
+          </div>
+        </section>
+        <footer>
+          <button id="run"></button><button id="step">Step</button><button id="restart">Restart</button
+          ><select id="speed" aria-label="Simulated hours per second">
+            <option>.1 h/s</option>
+            <option>.5 h/s</option>
+            <option selected>1 h/s</option>
+            <option>2 h/s</option>
+            <option>5 h/s</option>
+            <option>10 h/s</option></select
+          ><span class="push muted wide">Drag to orbit · Pinch to zoom</span>
+        </footer>
+      </article>
+      <aside>
+        <nav></nav>
+        <div id="impact"></div>
+        <p>All eggs · 0 absorbs normal motion, 1 is elastic.<br /><em>no eggs will be harmed in this simulation</em></p>
+        <div id="controls"></div>
+        <details open>
+          <summary>View</summary>
+          <div class="checks" id="view"></div>
+        </details>
+        <details>
+          <summary>Solver</summary>
+          <div id="solver"></div>
+          <p>Smaller steps improve precision. Speed is a target, capped by device performance.</p>
+        </details>
+        <p>
+          Edit live or pause for precision. Restart rewinds to your last edit. Choose a preset to restore its
+          original conditions.
+        </p>
+        <button id="restore">Restore preset</button>
+      </aside>
+    </main>
+    <dialog>
+      <h2>Inside the eggs</h2>
+      <p>
+        Three homogeneous rigid bodies in vacuum. Distances use Earth radii (6,371 km), masses use Earth
+        masses, time uses hours. Position and velocity refer to each mass center in a fixed XYZ frame. The
+        grid lies in XY, spaced 2 R⊕ apart.
+      </p>
+      <p>
+        At height H·u from the geometric midpoint (−1 ≤ u ≤ 1), radius is R√(1−u²)(1−t·u). Positive taper
+        narrows the + pole. Shape determines the mass center, inertia and gravity moments. Tilt is measured
+        from +Z, heading from +X toward +Y. Spin is angular velocity in world axes; the pole can wobble. Axes
+        marks the + pole with a dot. Shape or orientation edits keep instantaneous velocity and angular
+        velocity fixed.
+      </p>
+      <p>
+        Wells shows the summed Newtonian potential on the XY plane, not spacetime curvature. Deeper means more
+        negative; depth is compressed for display. Color identifies the strongest contributor. Inside each
+        enclosing sphere the field is smoothed for display only. Drag up for a side view.
+      </p>
+      <p>
+        Newtonian gravity is approximated through total multipole degree four, including quadrupole coupling.
+        Closer or more elongated bodies increase the truncation error. Inside overlapping bounding spheres the
+        solver tapers shape terms and softens gravity at very short range.
+      </p>
+      <p>
+        Frictionless impacts exchange spin and orbital motion. Bounce sets the fraction of normal approach
+        speed returned. Below 1, impacts dissipate energy. The contact search is approximate and capped;
+        extreme speeds or deep overlaps can cause missed contacts and conservation errors. Try a smaller
+        solver step for fast impacts.
+      </p>
+      <p>
+        Trails at launch come from integrating backward for up to 8 hours. Symmetric leapfrog with exact free
+        rigid rotation. ΔE and ΔJ show relative energy and total angular momentum vector changes since launch
+        or the last edit, not errors in the gravity approximation. Presets approximate point-mass orbits; none
+        is forced to repeat.
+      </p>
+      <button onclick="this.closest('dialog').close()">Close</button>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
