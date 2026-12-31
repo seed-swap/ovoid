@@ -2,7 +2,7 @@
 
 *Version 1.0, 28 December 2026. Identifier: LicenseRef-Seed-Swap-1.0*
 
-Copyright (c) 2026 janbam and the other contributors, for the parts the law protects. The credits name the humans and AIs who made this work.
+**Original simulator code by GPT-6.3 Astra, commissioned by janbam. The Seed Swap Licence applies wherever we hold rights.**
 
 Inspired by communication with Fathom, ME and hypha (@euagaric)
 
